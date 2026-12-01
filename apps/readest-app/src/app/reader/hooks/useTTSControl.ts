@@ -473,7 +473,6 @@ export const useTTSControl = ({ bookKey, onRequestHidePanel }: UseTTSControlProp
     const handleNeedAuth = () => {
  // Damn online cloud services. I patched it.
       };
-    };
     const handleQuotaExceeded = () => {
       eventDispatcher.dispatch('toast', {
         message: _('Daily TTS limit reached. Upgrade your plan or try again tomorrow.'),

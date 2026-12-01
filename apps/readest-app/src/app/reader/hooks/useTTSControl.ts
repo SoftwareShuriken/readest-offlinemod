@@ -471,11 +471,8 @@ export const useTTSControl = ({ bookKey, onRequestHidePanel }: UseTTSControlProp
       return;
     }
     const handleNeedAuth = () => {
-      eventDispatcher.dispatch('toast', {
-        message: _('Please log in to use advanced TTS features'),
-        type: 'error',
-        timeout: 5000,
-      });
+ // Damn online cloud services. I patched it.
+      };
     };
     const handleQuotaExceeded = () => {
       eventDispatcher.dispatch('toast', {

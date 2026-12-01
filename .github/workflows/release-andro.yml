@@ -63,10 +63,12 @@ jobs:
           pnpm tauri android init
           pnpm tauri icon ../../data/icons/readest-book.png
           git checkout .
-          pnpm tauri android build --debug -t aarch64
+          keytool -genkeypair -v -keystore /tmp/release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias readest -storepass android -keypass android -dname "CN=Readest,O=Offline,C=US"
+          printf "keyAlias=readest\npassword=android\nstoreFile=/tmp/release.jks\n" > src-tauri/gen/android/keystore.properties
+          pnpm tauri android build -t aarch64
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: readest-offline-arm64-apk
-          path: apps/readest-app/src-tauri/gen/android/app/build/outputs/apk/**/*.apk
+          name: readest-offline-arm64-release-apk
+          path: apps/readest-app/src-tauri/gen/android/app/build/outputs/apk/universal/release/*.apk
